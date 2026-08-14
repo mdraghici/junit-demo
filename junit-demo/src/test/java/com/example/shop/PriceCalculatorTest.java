@@ -22,68 +22,57 @@ class PriceCalculatorTest {
 
     private PriceCalculator calculator;
 
-    @BeforeEach
-    void setUp() {
-        // Arrange comun tuturor testelor: un SUT proaspat pentru fiecare test
-        calculator = new PriceCalculator();
-    }
-
     @Test
-    @DisplayName("total() aduna corect preturile")
     void total_multipleItems_returnsSum() {
         // Arrange (pregatim datele si obiectele necesare)
-        List<Double> prices = List.of(10.0, 20.0, 30.0);
 
-        // Act (executam EXACT actiunea testata - un singur apel)
-        double result = calculator.total(prices);
+
+        // Act (executam actiunea testata - un singur apel)
+
 
         // Assert (verificam rezultatul)
-        assertEquals(60.0, result);
+        fail("Not yet implemented");
     }
 
     @Test
-    @DisplayName("total() pe lista goala intoarce 0")
     void total_emptyList_returnsZero() {
         // Arrange
-        List<Double> prices = List.of();
+
 
         // Act
-        double result = calculator.total(prices);
+
 
         // Assert
-        assertEquals(0.0, result);
+        fail("Not yet implemented");
     }
 
     @Test
-    @DisplayName("withVat() - assertEquals cu delta pentru double-uri")
     void withVat_appliesRomanianVat() {
         // Arrange
-        double netPrice = 100.0;
+
 
         // Act
-        double gross = calculator.withVat(netPrice);
 
-        // Assert - la double-uri folosim intotdeauna un delta (toleranta)
-        assertEquals(119.0, gross, 0.001);
+
+        // Assert - la double-uri putem folosi un delta (toleranta)
+        fail("Not yet implemented");
     }
 
     @Test
-    @DisplayName("Acelasi test scris in stil Given-When-Then (BDD)")
     void givenTotalOver200_whenCheckingShipping_thenItIsFree() {
         // Given - contextul initial
-        double cartTotal = 250.0;
 
         // When - actiunea
-        boolean eligible = calculator.isFreeShippingEligible(cartTotal);
 
         // Then - rezultatul asteptat
-        assertTrue(eligible, "Peste 200 lei livrarea ar trebui sa fie gratuita");
+        fail("Not yet implemented");
     }
 
     @Test
     @DisplayName("assertAll grupeaza mai multe verificari inrudite")
     void applyDiscount_multipleRelatedAssertions() {
         // Arrange
+        calculator = new PriceCalculator();
         double price = 200.0;
 
         // Act
@@ -103,6 +92,7 @@ class PriceCalculatorTest {
     @Test
     @DisplayName("Alte asserts utile: assertNotNull, assertFalse, assertIterableEquals")
     void otherCommonAsserts() {
+        calculator = new PriceCalculator();
         assertNotNull(calculator);
         assertFalse(calculator.isFreeShippingEligible(199.99));
         assertIterableEquals(

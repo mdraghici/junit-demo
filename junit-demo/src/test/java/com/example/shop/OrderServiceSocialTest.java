@@ -30,8 +30,7 @@ class OrderServiceSocialTest {
 
     @BeforeEach
     void setUp() {
-        repository = new InMemoryOrderRepository();
-        notifier = new RecordingNotifier();
+
     }
 
     private OrderService serviceWith(PaymentGateway gateway) {
@@ -45,14 +44,11 @@ class OrderServiceSocialTest {
         // Arrange
         OrderService service = serviceWith(StubPaymentGateway.alwaysSucceeds("TX-1"));
         Order order = new Order("ORD-7", "maria@example.com");
-        order.addLine("Monitor", 2, 700.0); // total brut: 1400
-
         // Act
         double paid = service.placeOrder(order);
 
-        // Assert - DiscountPolicy real a calculat: 1400 * 0.85 = 1190
-        assertEquals(1190.0, paid, 0.001);
-        assertEquals(Order.Status.PAID, order.getStatus());
+        // Assert - DiscountPolicy real
+
 
         // Repository-ul real (in-memory) chiar a persistat comanda
         assertTrue(repository.findById("ORD-7").isPresent());

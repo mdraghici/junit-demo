@@ -62,10 +62,9 @@ class OrderServiceIsolatedTest {
         assertEquals(540.0, paid, 0.001);
         assertEquals(Order.Status.PAID, order.getStatus());
 
-        // Assert - COMPORTAMENT: verificam ca SUT-ul a interactionat corect
+        // Assert - COMPORTAMENT: verificam ca SUT-ul a interactionat corect.
+        // Verificati si celelalte dependinte, e.g. paymentGateway, emailNotifier
         verify(discountPolicy).discountedTotal(600.0);
-        verify(paymentGateway, times(1)).charge("ion@example.com", 540.0);
-        verify(emailNotifier).sendOrderConfirmation("ion@example.com", "ORD-42", 540.0);
 
         // ArgumentCaptor: capturam obiectul trimis catre repository si il inspectam
         verify(repository).save(orderCaptor.capture());
@@ -75,25 +74,21 @@ class OrderServiceIsolatedTest {
 
         // Nimic altceva nu s-a intamplat pe aceste mock-uri
         verifyNoMoreInteractions(paymentGateway, emailNotifier, repository);
+        fail("Not fully implemented");
     }
 
     @Test
     @DisplayName("plata esuata: comanda CANCELLED, emailul NU se trimite")
     void placeOrder_paymentFails_cancelsAndSendsNoEmail() {
-        // Arrange - matcher-e flexibile: anyDouble(), anyString()
+        // Arrange - matcher-e flexibile: anyDouble(), anyString(). Completati si celelalte dependinte
         when(discountPolicy.discountedTotal(anyDouble())).thenReturn(540.0);
-        when(paymentGateway.charge(anyString(), anyDouble()))
-                .thenReturn(PaymentGateway.PaymentResult.failed("fonduri insuficiente"));
 
         // Act + Assert
-        assertThrows(OrderService.PaymentFailedException.class,
-                () -> service.placeOrder(order));
 
         assertEquals(Order.Status.CANCELLED, order.getStatus());
         verify(repository).save(order);
-        // verificam ABSENTA unei interactiuni:
-        verify(emailNotifier, never()).sendOrderConfirmation(any(), any(), anyDouble());
-        verifyNoInteractions(emailNotifier);
+        // verificam ABSENTA unei interactiuni (never(), verifyNoInteractions):
+        fail("Not fully implemented");
     }
 
     @Test
@@ -103,24 +98,22 @@ class OrderServiceIsolatedTest {
         Order emptyOrder = new Order("ORD-0", "gol@example.com");
 
         // Act + Assert
-        assertThrows(IllegalArgumentException.class,
-                () -> service.placeOrder(emptyOrder));
 
         // Niciun colaborator nu trebuie atins - validarea e prima
-        verifyNoInteractions(discountPolicy, paymentGateway, repository, emailNotifier);
+        fail("Not fully implemented");
     }
 
     @Test
     @DisplayName("thenThrow: simulam o exceptie venita din dependinta externa")
     void placeOrder_gatewayThrows_exceptionPropagates() {
-        // Arrange - stub care ARUNCA, simuland de ex. un timeout de retea
-        when(discountPolicy.discountedTotal(anyDouble())).thenReturn(540.0);
+        // Arrange - stub care ARUNCA, simuland de ex. un timeout de retea.
+        // Completati cu celelale dependinte
         when(paymentGateway.charge(anyString(), anyDouble()))
                 .thenThrow(new RuntimeException("Timeout la procesatorul de plati"));
 
-        // Act + Assert
-        RuntimeException ex = assertThrows(RuntimeException.class,
-                () -> service.placeOrder(order));
-        assertEquals("Timeout la procesatorul de plati", ex.getMessage());
+        // Act
+
+        // Assert
+        fail("Not fully implemented");
     }
 }

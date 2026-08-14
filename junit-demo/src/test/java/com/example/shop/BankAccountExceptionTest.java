@@ -20,7 +20,7 @@ class BankAccountExceptionTest {
 
     @BeforeEach
     void setUp() {
-        account = new BankAccount("RO49AAAA1B31007593840000", 100.0);
+
     }
 
     @Test
@@ -32,22 +32,20 @@ class BankAccountExceptionTest {
             () -> account.withdraw(500.0)
         );
 
-        // Bonus: putem verifica si mesajul / starea exceptiei
-        assertTrue(ex.getMessage().contains("Fonduri insuficiente"));
-        assertTrue(ex.getMessage().contains("sold=100.0"));
+        // Bonus: putem verifica si mesajul / starea exceptiei folosind
+        // assertTrue(ex.getMessage().contains(""))
+
 
         // Important: dupa esec, starea NU trebuie sa se fi schimbat
-        assertEquals(100.0, account.getBalance());
+        //assertEquals(...);
+        fail("Not fully implemented");
     }
 
     @Test
     @DisplayName("deposit() cu suma negativa arunca IllegalArgumentException")
     void deposit_negativeAmount_throwsIllegalArgument() {
-        IllegalArgumentException ex = assertThrows(
-            IllegalArgumentException.class,
-            () -> account.deposit(-50.0)
-        );
-        assertEquals("Suma depusa trebuie sa fie pozitiva", ex.getMessage());
+        //Act + Assert
+        fail("Not fully implemented");
     }
 
     @Test
@@ -64,8 +62,10 @@ class BankAccountExceptionTest {
     @Test
     @DisplayName("assertDoesNotThrow documenteaza un apel valid")
     void withdraw_validAmount_doesNotThrow() {
-        assertDoesNotThrow(() -> account.withdraw(30.0));
-        assertEquals(70.0, account.getBalance());
+        fail("Not yet implemented");
+        //Act + assert
+        //assertDoesNotThrow();
+        //assertEquals();
     }
 
     @Nested

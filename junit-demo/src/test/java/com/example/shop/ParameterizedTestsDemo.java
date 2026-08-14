@@ -38,9 +38,8 @@ class ParameterizedTestsDemo {
     }
 
     @ParameterizedTest(name = "total={0} => livrare cu plata")
-    @ValueSource(doubles = { 0.0, 50.0, 199.99 })
     void isFreeShippingEligible_totalsUnderThreshold_returnFalse(double total) {
-        assertFalse(calculator.isFreeShippingEligible(total));
+        fail("Not yet implemented");
     }
 
     // ---------- @CsvSource: mai multi parametri, inline ----------
@@ -59,18 +58,21 @@ class ParameterizedTestsDemo {
     }
 
     @ParameterizedTest(name = "discount invalid: {0}%")
-    @CsvSource({ "-1", "-100", "101", "999" })
     void applyDiscount_invalidPercent_throws(double percent) {
-        assertThrows(IllegalArgumentException.class,
-                () -> calculator.applyDiscount(100, percent));
+        fail("Not yet implemented");
     }
 
     // ---------- @CsvFileSource: datele stau intr-un fisier separat ----------
 
-    @ParameterizedTest(name = "[din CSV] {0} net => {1} brut")
+    @ParameterizedTest(name = "[from CSV] {0} net => {1} brut")
     @CsvFileSource(resources = "/vat-cases.csv", numLinesToSkip = 1)
     void withVat_casesFromCsvFile(double net, double expectedGross) {
         assertEquals(expectedGross, calculator.withVat(net), 0.01);
+    }
+
+    @ParameterizedTest(name = "[from CSV] {0} lei cu {1}% discount => {2} lei")
+    void applyDiscount_variousInputs_expectedResults(){
+        fail("Not yet implemented");
     }
 
     // ---------- @MethodSource: date complexe (obiecte intregi) ----------
